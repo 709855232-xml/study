@@ -1,0 +1,2 @@
+- **newFixedThreadPool / newSingleThreadExecutor**：用无界 LinkedBlockingQueue → 任务堆积 **OOM: Java heap space**（本案例的死法）；
+- **newCachedThreadPool / newScheduledThreadPool**：最大线程数 Integer.MAX_VALUE → 任务一多疯狂建线程 → **OOM: unable to create new native thread**（每个线程吃 1MB 栈内存，几千线程就把机器干死）。 所以规约要求手动 `new ThreadPoolExecutor(...)`：**有界队列 + 明确拒绝策略 + 自定义线程名**（ThreadFactory 命名，jstack 排障时一眼认出是哪个池——案例 8 的伏笔）
