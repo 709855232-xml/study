@@ -500,7 +500,7 @@ system > const > eq_ref > ref > range > index > ALL
 ### 4.3 深分页优化（必背）
 
 ```sql
--- 慢：扫描并回表前 1000020 行，丢弃前 100 万
+-- 慢：沿主键叶子链表顺序读过前 1000020 行整行（无回表，但扫描量大），丢弃前 100 万
 SELECT * FROM orders ORDER BY id LIMIT 1000000, 20;
 
 -- 方案一：游标/连续翻页（记住上一页最后的 id，最优）
